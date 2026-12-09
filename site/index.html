@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gul bolle</title>
+  <meta name="description" content="Gul bolle er en ordlek for lag: forklar, mim og beskriv begreper med ett ord mens lagkameratene gjetter.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="bowl" viewBox="0 -4 64 44" aria-hidden="true">
+        <g stroke="#8a6200" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-12 24 8)">
+            <rect x="18" y="2" width="12" height="11" rx="1.5" fill="#fff"/>
+            <path d="M21 6.5h6" stroke="#c9a54a" stroke-width="1.5"/>
+          </g>
+          <g transform="rotate(10 38 7)">
+            <rect x="32" y="1" width="12" height="12" rx="1.5" fill="#fff"/>
+            <path d="M35 5.5h6" stroke="#c9a54a" stroke-width="1.5"/>
+          </g>
+          <path d="M4 12h56c0 14-12.5 24-28 24S4 26 4 12z" fill="#f2b705"/>
+          <path d="M4 12h56" stroke-width="3"/>
+        </g>
+      </svg>
+      <h1 data-i18n="appName"></h1>
+    </div>
+    <div class="top-actions">
+      <button id="quit" class="link hidden" type="button" data-i18n="newGame"></button>
+      <button id="lang" class="link" type="button"></button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="setup" class="screen card">
+      <h2 data-i18n="newGame"></h2>
+      <p class="muted" data-i18n="setupIntro"></p>
+      <form id="setup-form">
+        <label><span data-i18n="teamsLabel"></span> <span class="muted" data-i18n="teamsHint"></span>
+          <textarea id="teams" rows="3"></textarea>
+        </label>
+        <label><span data-i18n="secondsLabel"></span>
+          <select id="seconds">
+            <option value="30">30</option>
+            <option value="45">45</option>
+            <option value="60" selected>60</option>
+            <option value="90">90</option>
+            <option value="120">120</option>
+            <option value="0" data-i18n="noTimeLimit"></option>
+          </select>
+        </label>
+        <p id="setup-error" class="error" role="alert"></p>
+        <button class="primary big" type="submit" data-i18n="toWords"></button>
+      </form>
+      <details class="rules">
+        <summary data-i18n="howToPlay"></summary>
+        <ol id="rules-list"></ol>
+        <p data-i18n="rulesSummary"></p>
+      </details>
+    </section>
+
+    <section id="collect" class="screen hidden">
+      <div class="card">
+        <p class="muted collect-progress"></p>
+        <h2 id="collect-title" data-i18n="collectTitle"></h2>
+        <p id="collect-hint" class="muted" data-i18n="collectHint"></p>
+        <form id="collect-form" autocomplete="off">
+          <textarea id="words" rows="6" spellcheck="false" aria-labelledby="collect-title" aria-describedby="collect-hint"></textarea>
+          <p class="collect-status"><span id="collect-error" class="error" role="alert"></span> <span id="word-count" class="pill"></span></p>
+          <button class="primary big" type="submit" data-i18n="addToBowl"></button>
+        </form>
+        <button id="collect-done" class="secondary big hidden" type="button" data-i18n="everyoneDone"></button>
+        <p class="hint" data-i18n="collectTip"></p>
+      </div>
+    </section>
+
+    <section id="ready" class="screen hidden">
+      <div class="round-banner">
+        <span class="round-no"></span>
+        <h2 class="round-name"></h2>
+        <p class="round-rule"></p>
+      </div>
+      <div id="last-turn" class="card subtle hidden"></div>
+      <div class="card center">
+        <p class="muted" data-i18n="nextUp"></p>
+        <h2 class="team-name big-text"></h2>
+        <p class="muted bowl-count"></p>
+        <button id="start" class="primary big" type="button" data-i18n="startTurn"></button>
+        <p class="hint" data-i18n="handOver"></p>
+      </div>
+    </section>
+
+    <section id="turn" class="screen hidden">
+      <div class="turn-head">
+        <div>
+          <span class="team-name strong"></span>
+          <span class="muted">· <span class="round-name"></span></span>
+        </div>
+        <div id="timer" class="timer">60</div>
+      </div>
+      <div class="note" id="note">
+        <span id="note-word"></span>
+      </div>
+      <p class="round-rule center muted"></p>
+      <div class="actions">
+        <button id="skip" class="secondary big" type="button" data-i18n="skip"></button>
+        <button id="correct" class="primary big" type="button" data-i18n="correct"></button>
+      </div>
+      <div class="turn-foot">
+        <span><span data-i18n="guessedThisTurn"></span> <b id="turn-count">0</b></span>
+        <button id="end" class="link" type="button" data-i18n="endTurn"></button>
+      </div>
+    </section>
+
+    <section id="round_over" class="screen hidden">
+      <div class="card center">
+        <p class="muted" data-i18n="bowlEmpty"></p>
+        <h2 class="round-done"></h2>
+        <p><span data-i18n="slipsBack"></span> <b class="next-round-name"></b></p>
+        <button id="next-round" class="primary big" type="button" data-i18n="startNextRound"></button>
+      </div>
+    </section>
+
+    <section id="finished" class="screen hidden">
+      <div class="card center winner">
+        <p class="muted" data-i18n="winner"></p>
+        <h2 id="winner-text" class="big-text"></h2>
+        <p data-i18n="cheers"></p>
+        <button id="again" class="primary big" type="button" data-i18n="playAgain"></button>
+      </div>
+    </section>
+
+    <section id="scoreboard" class="card hidden">
+      <h3 data-i18n="score"></h3>
+      <table>
+        <thead><tr id="score-head"></tr></thead>
+        <tbody id="score-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

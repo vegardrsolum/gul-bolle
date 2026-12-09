@@ -1,0 +1,13 @@
+{
+  "name": "gulbolle",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Nettside for ordleken «Gul bolle».",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
